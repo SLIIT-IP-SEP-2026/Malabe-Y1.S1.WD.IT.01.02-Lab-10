@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class IT26102567Lab10Q1 {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // Input a number in valid range (0 to 100)
+        System.out.print("Enter the mark (0 - 100):  ");
+        int mark = input.nextInt();
+
+        // Part (a): Assert the mark is within the valid range of 0 to 100 (inclusive)
+        assert (mark >= 0 && mark <= 100) : "Invalid Mark";
+        System.out.println("Mark is validated");
+
+        // Part (b): Determine the grade
+        char grade;
+        if (mark >= 75) {
+            grade = 'A';
+        } else if (mark >= 60) {
+            grade = 'B';
+        } else if (mark >= 50) {
+            grade = 'C';
+        } else if (mark >= 40) {
+            grade = 'D';
+        } else {
+            grade = 'F';
+        }
+
+        // Assert that the grade assigned matches the expected grade for the mark
+        assert ((mark >= 75 && grade == 'A') ||
+                (mark >= 60 && mark < 75 && grade == 'B') ||
+                (mark >= 50 && mark < 60 && grade == 'C') ||
+                (mark >= 40 && mark < 50 && grade == 'D') ||
+                (mark < 40 && grade == 'F')) : "Incorrect Grade Assigned";
+
+        System.out.println("The Grade for the Entered Mark is: " + grade);
+
+        input.close();
+    }
+}
